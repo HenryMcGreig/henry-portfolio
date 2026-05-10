@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Oswald', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --ember:        #CC5500;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #090909;
+    color: #F5F0EB;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #090909;
+    color: #F5F0EB;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: #CC5500; color: #F5F0EB; }
+
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: #111111; }
+  ::-webkit-scrollbar-thumb { background: #CC5500; border-radius: 2px; }
+}
+
+@layer components {
+  .grain-overlay {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    animation: grain 0.5s steps(1) infinite;
+  }
+
+  .glass-card {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 240, 235, 0.08);
+  }
+
+  .ember-line { position: relative; }
+  .ember-line::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 100%; height: 2px;
+    background: #CC5500;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .ember-line:hover::after { transform: scaleX(1); }
+
+  .filter-btn {
+    @apply relative px-5 py-2 text-sm font-body font-medium tracking-widest uppercase
+           border border-carbon-300 text-warm-gray
+           transition-all duration-300 overflow-hidden;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+  .filter-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: #CC5500;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .filter-btn:hover::before,
+  .filter-btn.active::before { transform: scaleX(1); }
+  .filter-btn:hover,
+  .filter-btn.active { @apply text-warm-white border-ember; }
+
+  .btn-ember {
+    @apply inline-flex items-center gap-3 px-8 py-4 bg-ember text-warm-white
+           font-body font-medium uppercase text-sm
+           transition-all duration-300 hover:bg-ember-light active:scale-95;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 px-8 py-4 text-warm-white
+           font-body font-medium uppercase text-sm
+           border border-carbon-300
+           transition-all duration-300 hover:border-ember hover:text-ember active:scale-95;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body); }
+  .font-mono    { font-family: var(--font-mono); }
+  .text-ember   { color: #CC5500; }
+  .bg-ember     { background-color: #CC5500; }
+  .border-ember { border-color: #CC5500; }
+  .bg-ember-light { background-color: #E06020; }
+}
