@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Dark background -->
+  <rect width="32" height="32" fill="#0F0F0F"/>
+  <!-- Burnt orange accent bar at bottom -->
+  <rect x="0" y="28" width="32" height="4" fill="#CC5500"/>
+  <!-- H letterform -->
+  <text
+    x="16"
+    y="23"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-weight="700"
+    font-size="21"
+    fill="#FFFFFF"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="-0.5"
+  >H</text>
+</svg>
